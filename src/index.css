@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="light"] {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --surface-canvas: #f8fbf8;
+  --surface-sage: #e9f3eb;
+  --ink-primary: #111f16;
+  --ink-secondary: #354a3d;
+  --ink-muted: #566d5e;
+  --accent-emerald: #166534;
+  --accent-emerald-bright: #15803d;
+  --gh-level-0: #ebf2ed;
+  --wash-header: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 251, 248, 0.68) 72%, rgba(248, 251, 248, 0) 100%);
+  --wash-left: linear-gradient(90deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 251, 248, 0.91) 58%, rgba(248, 251, 248, 0) 100%);
+  --wash-right: linear-gradient(270deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 251, 248, 0.92) 62%, rgba(248, 251, 248, 0) 100%);
+  --wash-mobile-top: linear-gradient(180deg, rgba(248, 251, 248, 0.98) 0%, rgba(248, 251, 248, 0.94) 68%, rgba(248, 251, 248, 0) 100%);
+}
+
+html[data-theme="dark"] {
+  --surface-canvas: #0a120d;
+  --surface-sage: #13221a;
+  --ink-primary: #f4faf6;
+  --ink-secondary: #e1efe6;
+  --ink-muted: #b8d0c1;
+  --accent-emerald: #4ade80;
+  --accent-emerald-bright: #6ee7b7;
+  --gh-level-0: #1b2f24;
+  --wash-header: linear-gradient(180deg, rgba(10, 18, 13, 0.97) 0%, rgba(10, 18, 13, 0.82) 74%, rgba(10, 18, 13, 0) 100%);
+  --wash-left: linear-gradient(90deg, rgba(10, 18, 13, 0.99) 0%, rgba(10, 18, 13, 0.95) 62%, rgba(10, 18, 13, 0) 100%);
+  --wash-right: linear-gradient(270deg, rgba(10, 18, 13, 0.99) 0%, rgba(10, 18, 13, 0.95) 66%, rgba(10, 18, 13, 0) 100%);
+  --wash-mobile-top: linear-gradient(180deg, rgba(10, 18, 13, 0.99) 0%, rgba(10, 18, 13, 0.96) 72%, rgba(10, 18, 13, 0) 100%);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.wash-header {
+  background: var(--wash-header);
+}
+
+.wash-left {
+  background: var(--wash-left);
+}
+
+.wash-right {
+  background: var(--wash-right);
+}
+
+.wash-mobile-top {
+  background: var(--wash-mobile-top);
+}
+
+/* Smooth compositor-only line-by-line hero reveal */
+.reveal-line {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-line.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle hair-underline hover for nav links */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--accent-emerald);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Forest-night dark mode overrides across UI surfaces, borders, text, docks & modals */
+html[data-theme="dark"] .bg-\[\#f8fbf8\] {
+  background-color: #0a120d;
+}
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-\[rgba\(255\,255\,255\,0\.96\)\],
+html[data-theme="dark"] .bg-\[rgba\(255\,255\,255\,0\.95\)\],
+html[data-theme="dark"] .bg-\[rgba\(255\,255\,255\,0\.94\)\],
+html[data-theme="dark"] .bg-\[rgba\(255\,255\,255\,0\.92\)\],
+html[data-theme="dark"] .bg-\[rgba\(255\,255\,255\,0\.9\)\] {
+  background-color: rgba(18, 31, 24, 0.96);
+}
+html[data-theme="dark"] .bg-\[\#f1f8f3\],
+html[data-theme="dark"] .bg-\[\#f3f7f4\],
+html[data-theme="dark"] .bg-\[\#f6faf7\],
+html[data-theme="dark"] .bg-\[\#edf5ef\],
+html[data-theme="dark"] .bg-\[\#edf6f0\],
+html[data-theme="dark"] .bg-\[\#eff6f1\],
+html[data-theme="dark"] .bg-\[\#ecf5ef\],
+html[data-theme="dark"] .bg-\[\#e6f2ea\],
+html[data-theme="dark"] .bg-\[\#e6f1e9\],
+html[data-theme="dark"] .bg-\[\#e3efe6\],
+html[data-theme="dark"] .bg-\[\#dceddf\],
+html[data-theme="dark"] .hover\:bg-\[\#e6f1e9\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#ecf5ef\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#edf5ef\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#edf6f0\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#dceddf\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#f1f8f3\]:hover {
+  background-color: #1f362a;
+}
+html[data-theme="dark"] .bg-\[\#fff7f3\] {
+  background-color: #2f1f18;
+}
+html[data-theme="dark"] .border-\[\#d1e2d5\],
+html[data-theme="dark"] .border-\[\#d6e5d9\],
+html[data-theme="dark"] .border-\[\#d6e4da\],
+html[data-theme="dark"] .border-\[\#cde0d2\],
+html[data-theme="dark"] .border-\[\#e3eee6\],
+html[data-theme="dark"] .border-\[\#e7f0e9\],
+html[data-theme="dark"] .border-\[\#cfe2d2\],
+html[data-theme="dark"] .border-\[\#bfd3c5\],
+html[data-theme="dark"] .border-\[\#b9d4c1\],
+html[data-theme="dark"] .border-\[\#c3d8c9\],
+html[data-theme="dark"] .border-\[\#c3dac9\],
+html[data-theme="dark"] .border-\[\#c9ddd0\],
+html[data-theme="dark"] .border-\[\#9fc0a8\],
+html[data-theme="dark"] .border-\[rgba\(20\,83\,45\,0\.08\)\] {
+  border-color: #2f4e3d;
+}
+html[data-theme="dark"] .border-\[\#e3b9a8\] {
+  border-color: #7c422c;
+}
+html[data-theme="dark"] .bg-\[\#d6e4da\] {
+  background-color: #2f4e3d;
+}
+html[data-theme="dark"] .hover\:border-\[\#7ca789\]:hover,
+html[data-theme="dark"] .border-\[\#14532d\] {
+  border-color: #4ade80;
+}
+
+/* High-contrast crisp light text inks in dark mode */
+html[data-theme="dark"] .text-\[\#09140d\],
+html[data-theme="dark"] .text-\[\#111f16\],
+html[data-theme="dark"] .text-\[\#112017\],
+html[data-theme="dark"] .text-\[\#0f2417\],
+html[data-theme="dark"] .text-\[\#15261c\],
+html[data-theme="dark"] .hover\:text-\[\#09140d\]:hover,
+html[data-theme="dark"] .hover\:text-\[\#111f16\]:hover {
+  color: #f6fbf8;
+}
+html[data-theme="dark"] .text-\[\#163020\],
+html[data-theme="dark"] .text-\[\#182e21\],
+html[data-theme="dark"] .text-\[\#1e3326\],
+html[data-theme="dark"] .text-\[\#1e3527\],
+html[data-theme="dark"] .text-\[\#1f3327\],
+html[data-theme="dark"] .text-\[\#233b2d\],
+html[data-theme="dark"] .text-\[\#284032\],
+html[data-theme="dark"] .text-\[\#2b4234\],
+html[data-theme="dark"] .text-\[\#2c4436\],
+html[data-theme="dark"] .text-\[\#2d4738\],
+html[data-theme="dark"] .text-\[\#354a3d\],
+html[data-theme="dark"] .text-\[\#355040\],
+html[data-theme="dark"] .text-\[\#355240\],
+html[data-theme="dark"] .text-\[\#3c5647\],
+html[data-theme="dark"] .text-\[\#3d5748\] {
+  color: #e2f0e7;
+}
+html[data-theme="dark"] .text-\[\#445c4c\],
+html[data-theme="dark"] .text-\[\#445e4e\],
+html[data-theme="dark"] .text-\[\#4f6859\],
+html[data-theme="dark"] .text-\[\#566d5e\],
+html[data-theme="dark"] .text-\[\#4e785c\],
+html[data-theme="dark"] .text-\[\#7c9484\] {
+  color: #b7cfc0;
+}
+html[data-theme="dark"] .text-\[\#14532d\],
+html[data-theme="dark"] .text-\[\#166534\],
+html[data-theme="dark"] .hover\:text-\[\#14532d\]:hover {
+  color: #4ade80;
+}
+html[data-theme="dark"] .text-\[\#0f766e\],
+html[data-theme="dark"] .text-\[\#115e59\] {
+  color: #5eead4;
+}
+html[data-theme="dark"] .text-\[\#92400e\] {
+  color: #fbbf24;
+}
+html[data-theme="dark"] .text-\[\#9a3412\] {
+  color: #fdba74;
+}
+html[data-theme="dark"] .text-\[\#4a2618\] {
+  color: #fed7aa;
+}
+html[data-theme="dark"] .text-\[\#4c1d95\] {
+  color: #c4b5fd;
+}
+html[data-theme="dark"] .bg-\[\#166534\] {
+  background-color: #15803d;
+  color: #ffffff;
+}
+html[data-theme="dark"] .bg-\[\#166534\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#14532d\]:hover {
+  background-color: #16a34a;
+}
+
+/* Give dark-colored tech brand icons a crisp neutral chip in dark mode */
+html[data-theme="dark"] .skill-icon-badge {
+  background-color: #edf5ef !important;
+}
+
+/* Inputs & placeholders in dark mode */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea {
+  background-color: #101d16;
+  color: #f4faf6;
+  border-color: #31523f;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #93b09e;
+}
+
+/* Empty contribution heatmap cells on GitHub page */
+html[data-theme="dark"] .bg-\[\#ebedf0\],
+html[data-theme="dark"] .bg-\[\#e7efe9\] {
+  background-color: #1b2f24;
+}
+
+/* Modal backdrop slightly richer in dark mode */
+html[data-theme="dark"] .bg-\[rgba\(17\,31\,22\,0\.42\)\] {
+  background-color: rgba(4, 9, 6, 0.74);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line {
+    transition-duration: 1ms !important;
+    transform: none !important;
+  }
+}
