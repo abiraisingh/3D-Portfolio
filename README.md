@@ -1,19 +1,26 @@
-# Abirai Singh Portfolio
+# 🌿 Abirai Singh — 3D Portfolio
 
-An interactive 3D portfolio built with React, TypeScript, Vite, and Three.js.
+An interactive portfolio built with React, TypeScript, Vite, and Three.js. Explore projects, skills, experience, education, and live GitHub activity through a playful 3D interface.
 
-## Features
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" />
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-3D-black?logo=threedotjs&logoColor=white" />
+</p>
 
-- **3D home experience:** an animated character and study scene, with an introduction that reveals line by line.
-- **Intro controls:** replay or skip the introduction, adjust the desk lamp, and open or hide the desktop control dock. The `R` key replays the intro and `H` toggles the dock.
-- **Social links:** open GitHub, LinkedIn, and email links.
-- **Portfolio sections:** browse education, experience, skills, and projects through the site navigation. Skills and projects include interactive selection controls.
-- **Live GitHub dashboard:** view public profile stats, contribution activity, streaks, and top languages; try another username, refresh the data, or pause and reset the 3D activity scene.
-- **Contact page:** send a message through EmailJS or use the direct contact links.
-- **Theme and motion preferences:** switch between light and dark themes; animated reveals respect the system reduced-motion preference.
-- **Responsive layout:** sections adapt for mobile and desktop screens.
+## ✨ Features
 
-## Run locally
+- 🪴 **3D home scene** — animated character and study setup with a line-by-line introduction.
+- 🎛️ **Intro controls** — replay or skip the intro, adjust the desk lamp, and show or hide the desktop dock. Press `R` to replay and `H` to toggle the dock.
+- 📄 **Resume and social links** — view or download the resume, or open GitHub, LinkedIn, and email.
+- 🎓 **Portfolio sections** — explore education, experience, skills, and projects, with interactive skill and project controls.
+- 📊 **Live GitHub dashboard** — profile stats, contribution activity, streaks, and top languages, with username switching and refresh controls.
+- ✉️ **Contact form** — send a message through EmailJS or use the direct contact links.
+- 🌗 **Theme and motion preferences** — light and dark themes; animated reveals respect reduced-motion settings.
+- 📱 **Responsive layout** — adapts to mobile and desktop screens.
+
+## 🚀 Run locally
 
 Requires Node.js.
 
@@ -22,10 +29,22 @@ npm install
 npm run dev
 ```
 
-## Build
+## 🧰 Build and preview
 
 ```sh
 npm run lint
 npm run build
 npm run preview
 ```
+
+## 📁 Project structure
+
+```text
+src/
+├── components/   # Education, experience, skills, projects, GitHub, and contact pages
+├── data/         # Portfolio content
+├── lib/          # Theme and GitHub data helpers
+└── three/        # 3D scenes and scene-building utilities
+public/           # Static assets, including the resume PDF
+```
+
