@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Abirai Singh Portfolio
 
-# Run and deploy your AI Studio app
+An interactive 3D portfolio built with React, TypeScript, Vite, and Three.js.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/eea56ef1-c5cd-4679-9832-6b20347661b3
+- **3D home experience:** an animated character and study scene, with an introduction that reveals line by line.
+- **Intro controls:** replay or skip the introduction, adjust the desk lamp, and open or hide the desktop control dock. The `R` key replays the intro and `H` toggles the dock.
+- **Social links:** open GitHub, LinkedIn, and email links.
+- **Portfolio sections:** browse education, experience, skills, and projects through the site navigation. Skills and projects include interactive selection controls.
+- **Live GitHub dashboard:** view public profile stats, contribution activity, streaks, and top languages; try another username, refresh the data, or pause and reset the 3D activity scene.
+- **Contact page:** send a message through EmailJS or use the direct contact links.
+- **Theme and motion preferences:** switch between light and dark themes; animated reveals respect the system reduced-motion preference.
+- **Responsive layout:** sections adapt for mobile and desktop screens.
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+Requires Node.js.
 
+```sh
+npm install
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Build
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```

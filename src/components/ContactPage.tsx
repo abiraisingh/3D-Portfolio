@@ -19,12 +19,20 @@ interface ContactPageProps {
 }
 
 const CONTACT_EMAIL = 'singhabirai75@gmail.com';
-const WHATSAPP_NUMBER = '+91 8825019012';
+const EMAILJS_PUBLIC_KEY = 'ge4KtQP5Aolqg-Lsp';
+
+emailjs.init({
+  publicKey: EMAILJS_PUBLIC_KEY,
+  blockHeadless: true,
+  limitRate: {
+    id: 'portfolio-contact-form',
+    throttle: 60_000,
+  },
+});
 
 const DIRECT_LINKS = [
   { name: 'GitHub', href: 'https://github.com/abiraisingh' },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/abirai-singh-330832297' },
-  { name: `WhatsApp (${WHATSAPP_NUMBER})`, href: 'https://wa.me/918825019012' },
 ];
 
 export function ContactPage({ onGoGithub, onGoHome }: ContactPageProps) {
@@ -61,6 +69,10 @@ export function ContactPage({ onGoGithub, onGoHome }: ContactPageProps) {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    const honeypot = formRef.current?.elements.namedItem('company_website');
+    if (honeypot instanceof HTMLInputElement && honeypot.value.trim()) {
+      return;
+    }
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError('Please fill out your name, email, and message.');
       return;
@@ -73,8 +85,7 @@ export function ContactPage({ onGoGithub, onGoHome }: ContactPageProps) {
       await emailjs.sendForm(
         'service_8g9iqff',
         'template_qdr8u4d',
-        formRef.current,
-        'ge4KtQP5Aolqg-Lsp'
+        formRef.current
       );
       setSubmitted(true);
       setSendToken((n) => n + 1);
@@ -142,6 +153,19 @@ export function ContactPage({ onGoGithub, onGoHome }: ContactPageProps) {
                 className={`${reveal(3)} space-y-3.5`}
                 noValidate
               >
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+                >
+                  <label htmlFor="company-website">Leave this field empty</label>
+                  <input
+                    id="company-website"
+                    type="text"
+                    name="company_website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block">
                     <span className="block text-xs font-semibold text-[#1e3527] mb-1">
@@ -249,7 +273,7 @@ export function ContactPage({ onGoGithub, onGoHome }: ContactPageProps) {
               </div>
             )}
 
-            {/* Direct Email, LinkedIn, GitHub & WhatsApp Links from Resume */}
+            {/* Direct Email, LinkedIn, and GitHub links */}
             <div className={`${reveal(4)} mt-6 pt-5 border-t border-[#cde0d2]`}>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <a
